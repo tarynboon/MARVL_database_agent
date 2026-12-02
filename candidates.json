@@ -71,5 +71,44 @@
     "found": "2026-11-17",
     "synced": true,
     "emailed": true
+  },
+  {
+    "name": "S\u014dka itan (Discourses on Sores): Transcription",
+    "url": "https://zenodo.org/records/24733299",
+    "category": "Other Surgery",
+    "specialty": "Open surgery",
+    "access": "direct",
+    "bullets": [
+      "Transcription of a Japanese manuscript on surgery by Kobayashi Osamu (Tsunami)",
+      "Covers categories of sores, swellings, and other complaints with AI-assisted transcription of all 36 source canvases",
+      "Files include volume TXT, JSON, TEI XML, and character-anchored source annotations in TSV",
+      "Supports research into disease classification, historical terminology, and early modern Japanese surgical writing"
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:24733299",
+    "source_date": "2026-12-02",
+    "found": "2026-12-02",
+    "synced": true,
+    "emailed": true
+  },
+  {
+    "name": "ACAF study of non-malignant gastroduodenal perforation in 12 francophone African countries: pseudonymised participant dataset",
+    "url": "https://zenodo.org/records/24661073",
+    "category": "Abdominal and Other Procedures",
+    "specialty": "Other or unclear",
+    "access": "unconfirmed",
+    "bullets": [
+      "Includes 680 consecutive patients with non-malignant gastric or duodenal perforation across 12 francophone African countries",
+      "Contains one table with one row per participant and 103 variables, including day-30 vital status",
+      "Controlled access dataset featuring pseudonymised participant data with month of operation as the finest unit of time"
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:24661073",
+    "source_date": "2026-11-30",
+    "found": "2026-12-02",
+    "synced": true,
+    "emailed": true
   }
 ]
