@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proof of concept: find new public laparoscopic datasets and propose entries.
+"""Proof of concept: find new public surgical datasets (laparoscopic and other surgery) and propose entries.
 
 Pipeline
   1. discover  - pull recent records from arXiv and Zenodo (free APIs, no keys)
@@ -31,7 +31,7 @@ import xml.etree.ElementTree as ET
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-4-5-20251001")
-USER_AGENT = "laparoscopic-dataset-updater/0.1 (research poc)"
+USER_AGENT = "surgical-dataset-updater/0.1 (research poc)"
 
 
 # ---------- discovery ----------
@@ -83,8 +83,20 @@ def parse_zenodo(payload):
     return hits
 
 
-def fetch_arxiv(max_results=50):
-    q = "(all:laparoscopic OR all:laparoscopy) AND (all:dataset OR all:benchmark)"
+# Search topics. Surgery in general, not just laparoscopy; a record must still pass the keyword and model checks.
+ARXIV_TOPICS = ["all:laparoscopic", "all:laparoscopy", "all:surgical", "all:surgery", "all:endoscopic",
+                "all:endoscopy", "all:arthroscopic", 'all:"robot-assisted"', 'all:"operating room"']
+ZENODO_QUERIES = ["laparoscopic", "surgical video", "surgical dataset", "surgery video dataset",
+                  "endoscopic surgery", "robotic surgery", "arthroscopy"]
+# Categories the model may choose from, in addition to the ones already in datasets.json.
+SPECIALTIES = ["Laparoscopic", "Robotic", "Endoscopic", "Open surgery", "Arthroscopic and orthopedic",
+               "Neurosurgery and microsurgery", "Cardiac and thoracic", "Ophthalmic", "Other or unclear"]
+EXTRA_CATEGORIES = ["Robotic Surgery", "Endoscopy and Endoscopic Surgery", "Open Surgery", "Orthopedic and Arthroscopy",
+                    "Neurosurgery and Microsurgery", "Cardiac and Thoracic", "Ophthalmic Surgery", "Other Surgery"]
+
+
+def fetch_arxiv(max_results=100):
+    q = ("(" + " OR ".join(ARXIV_TOPICS) + ") AND (all:dataset OR all:benchmark)")
     params = urllib.parse.urlencode({
         "search_query": q, "sortBy": "submittedDate",
         "sortOrder": "descending", "max_results": max_results})
@@ -92,11 +104,21 @@ def fetch_arxiv(max_results=50):
 
 
 def fetch_zenodo(max_results=25):
-    # Plain query and a small page size: Zenodo rejected the earlier, fancier
-    # query with HTTP 400. Record types are filtered in parse_zenodo instead.
-    params = urllib.parse.urlencode({
-        "q": "laparoscopic", "sort": "mostrecent", "size": max_results})
-    return parse_zenodo(json.loads(http_get("https://zenodo.org/api/records?" + params)))
+    # Plain queries and a small page size: Zenodo rejected an earlier, fancier query with HTTP 400.
+    # Record types are filtered in parse_zenodo. One failing query does not stop the others.
+    hits, seen_ids = [], set()
+    for q in ZENODO_QUERIES:
+        params = urllib.parse.urlencode({"q": q, "sort": "mostrecent", "size": max_results})
+        try:
+            got = parse_zenodo(json.loads(http_get("https://zenodo.org/api/records?" + params)))
+        except Exception as exc:
+            print("warning: zenodo query %r failed: %s" % (q, exc), file=sys.stderr)
+            continue
+        for h in got:
+            if h["source_id"] not in seen_ids:
+                seen_ids.add(h["source_id"])
+                hits.append(h)
+    return hits
 
 
 def discover(days):
@@ -193,23 +215,24 @@ def call_gemini(prompt):
 
 
 def build_prompt(hit, categories):
-    return """You screen records for a directory of public laparoscopic surgery datasets.
+    return """You screen records for a directory of public surgical datasets (laparoscopic and other surgery).
 
 Record
 Title: %s
 Source: %s
 Text: %s
 
-Decide whether this record RELEASES a laparoscopic video or image dataset (not a method paper that only uses existing data, and not a simulator or non-laparoscopic dataset).
+Decide whether this record RELEASES a surgical video, image, or related annotation dataset (not a method paper that only uses existing data, and not a dataset made only from a simulator, phantom, or non-surgical setting).
 Use ONLY facts stated in the text above. Do not add numbers or details from memory.
 
 Reply with ONLY a JSON object:
 {"is_dataset": true or false,
  "name": the dataset's name,
  "category": one of %s (closest fit),
+ "specialty": one of %s (the surgical approach or field the data comes from),
  "bullets": [2 to 4 short factual strings: size, procedure, labels, what sets it apart]}
 If it is not a dataset release, reply {"is_dataset": false}.""" % (
-        hit["title"], hit["source"], hit["text"][:3000], json.dumps(categories))
+        hit["title"], hit["source"], hit["text"][:3000], json.dumps(categories), json.dumps(SPECIALTIES))
 
 
 def parse_reply(text):
@@ -229,6 +252,7 @@ def to_entry(hit, reply, categories, today):
     if not (reply.get("name") and reply.get("category") in categories and 2 <= len(bullets) <= 4):
         return None
     return {"name": reply["name"].strip(), "url": hit["url"], "category": reply["category"],
+            "specialty": reply.get("specialty") if reply.get("specialty") in SPECIALTIES else "Other or unclear",
             "access": hit["access"], "bullets": bullets, "status": "pending_review",
             "source": hit["source"], "source_id": hit["source_id"],
             "source_date": hit["date"], "found": today}
@@ -252,7 +276,7 @@ def find_candidates(datasets, seen, candidates, days=30, extract=call_claude,
                     limit=None, prefilter=True, log=print):
     """Importable entry point. Returns (new_entries, processed_source_ids).
     If the model fails partway, returns what was finished so far."""
-    categories = sorted({d["category"] for d in datasets})
+    categories = sorted({d["category"] for d in datasets} | set(EXTRA_CATEGORIES))
     today = datetime.date.today().isoformat()
     known = {norm(d["name"]) for d in datasets} | {norm(c["name"]) for c in candidates}
     entries, processed, todo = [], [], []
