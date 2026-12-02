@@ -19,6 +19,7 @@ jobs:
       SMTP_USER: ${{ secrets.SMTP_USER }}
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      LIST_TO: ${{ secrets.LIST_TO }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,6 +45,22 @@ jobs:
       - name: Email the new candidates
         if: ${{ env.SMTP_PASS != '' && env.EMAIL_TO != '' }}
         run: python email_notify.py
+
+      - name: Build the newsletter issue from rows marked X
+        if: ${{ env.SMTP_PASS != '' }}
+        env:
+          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          echo "$SA_JSON" > sa.json
+          GOOGLE_SERVICE_ACCOUNT_FILE=sa.json python publish_digest.py
+          rm sa.json
+
+      - name: Keep the newsletter HTML
+        if: ${{ hashFiles('newsletter.html') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsletter
+          path: newsletter.html
 
       - name: Save state so the next run skips what was already seen
         run: |
