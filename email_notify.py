@@ -37,7 +37,7 @@ def pending(entries):
 def build_email(entries, sheet_url=""):
     """Returns (subject, plain-text body)."""
     n = len(entries)
-    subject = "%d new laparoscopic dataset candidate%s to review" % (n, "" if n == 1 else "s")
+    subject = "%d new surgical dataset candidate%s to review" % (n, "" if n == 1 else "s")
     lines = [subject + ":", ""]
     for e in entries[:MAX_LISTED]:
         lines.append("- %s (%s, %s)" % (e["name"], e.get("category", ""),

@@ -64,9 +64,9 @@ def parse(values):
 
 def build_email(items):
     n = len(items)
-    subject = "New public laparoscopic dataset%s: %s" % (
+    subject = "New public surgical dataset%s: %s" % (
         "" if n == 1 else "s", items[0]["name"] if n == 1 else "%d added" % n)
-    lines = ["%d new public laparoscopic dataset%s added to our list:" % (n, "" if n == 1 else "s"), ""]
+    lines = ["%d new public surgical dataset%s added to our list:" % (n, "" if n == 1 else "s"), ""]
     for it in items:
         lines.append("%s (%s)" % (it["name"], it["category"]))
         if it["access"]:
@@ -79,21 +79,46 @@ def build_email(items):
     return subject, "\n".join(lines)
 
 
-def build_html(items, brand="SurgAI Forge", color="#1f4e79", site="https://surgaiforge.org"):
-    """Branded HTML issue. Change brand/color to match the site; paste into the newsletter tool."""
+def build_html(items, brand="SurgAI Forge", site="https://surgaiforge.org", assets=None, issue_date=None):
+    """Newsletter issue in the website's style: white header with the flame mark, hero photo, one card per
+    dataset, navy footer. Colors: navy #1A2744, cardinal #8C1515. Images load from the live site's /assets
+    folder (email needs absolute URLs); `assets` overrides that base for local previews."""
     from html import escape as e
+    NAVY, RED, GREY, LINE = "#1A2744", "#8C1515", "#4A5568", "#E6E8EC"
+    SERIF = "'Source Serif 4',Georgia,serif"
+    SANS = "'Public Sans',Arial,sans-serif"
+    assets = (assets or site.rstrip("/") + "/assets").rstrip("/")
+    when = e(issue_date or datetime.date.today().strftime("%B %-d, %Y"))
     cards = ""
     for it in items:
-        bl = "".join("<li>%s</li>" % e(b) for b in it["bullets"])
-        link = '<p><a href="%s" style="color:%s">View dataset &rarr;</a></p>' % (e(it["url"]), color) if it["url"] else ""
-        cards += ('<div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:16px 0">'
-                  '<h3 style="margin:0 0 4px">%s</h3><div style="color:#666;font-size:13px">%s &middot; %s</div>'
-                  '<ul>%s</ul>%s</div>') % (e(it["name"]), e(it["category"]), e(it["access"]), bl, link)
-    return ('<html><body style="font-family:Arial,sans-serif;max-width:600px;margin:auto">'
-            '<div style="background:%s;color:#fff;padding:20px;font-size:22px;font-weight:bold">%s</div>'
-            '<p>New public surgical video datasets this week:</p>%s'
-            '<p style="color:#666;font-size:12px">Datasets are released by their authors; check each license and access terms. '
-            '<a href="%s">%s</a></p></body></html>') % (color, e(brand), cards, site, site)
+        bl = "".join('<li style="margin:4px 0">%s</li>' % e(b) for b in it["bullets"])
+        link = ('<a href="%s" style="display:inline-block;margin-top:14px;padding:10px 18px;background:%s;color:#fff;'
+                'border-radius:8px;font-weight:600;font-size:14px;text-decoration:none">View dataset &rarr;</a>'
+                ) % (e(it["url"]), NAVY) if it["url"] else ""
+        meta = " &middot; ".join(e(x) for x in (it["category"], it["access"]) if x)
+        cards += ('<div style="border:1px solid %s;border-left:4px solid %s;border-radius:10px;padding:20px;margin:16px 0">'
+                  '<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:%s;font-weight:700">%s</div>'
+                  '<h3 style="font-family:%s;font-size:21px;color:%s;margin:6px 0 10px;line-height:1.2">%s</h3>'
+                  '<ul style="color:%s;font-size:14px;line-height:1.55;padding-left:20px;margin:0">%s</ul>%s</div>'
+                  ) % (LINE, RED, RED, meta, SERIF, NAVY, e(it["name"]), GREY, bl, link)
+    return (
+        '<html><body style="margin:0;background:#F3F4F7;font-family:%(sans)s"><div style="max-width:620px;margin:auto;background:#fff">'
+        '<table width="100%%" cellpadding="0" cellspacing="0" style="padding:20px 24px;border-bottom:3px solid %(red)s"><tr>'
+        '<td width="34" valign="middle"><img src="%(a)s/flame.png" alt="" height="40" style="display:block;height:40px;width:auto"></td>'
+        '<td valign="middle" style="padding-left:12px"><div style="font-family:%(serif)s;font-size:24px;font-weight:600;color:%(navy)s">%(brand)s</div>'
+        '<div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:%(grey)s">Public dataset digest</div></td>'
+        '<td align="right" valign="middle" style="font-size:12px;color:#6B7385">%(when)s</td></tr></table>'
+        '<img src="%(a)s/hero-surgery.jpg" alt="Surgeons operating" width="620" style="display:block;width:100%%;height:auto">'
+        '<div style="padding:28px 24px 8px"><div style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:%(red)s;font-weight:700">New this week</div>'
+        '<h1 style="font-family:%(serif)s;font-size:30px;line-height:1.15;color:%(navy)s;margin:8px 0 10px">New public surgical video datasets</h1>'
+        '<p style="color:%(grey)s;font-size:15px;line-height:1.55;margin:0">Reviewed by the SurgAI Forge team. Each entry links to the source so you can check fit, license and access.</p>'
+        '%(cards)s</div>'
+        '<div style="background:%(navy)s;padding:22px 24px;color:#C9CFDB;font-size:12px;line-height:1.6">'
+        '<a href="%(site)s" style="color:#fff;font-weight:600;text-decoration:none">%(host)s</a><br>'
+        'Datasets are released by their authors, not hosted by %(brand)s. Check each license and access terms before use.</div>'
+        '</div></body></html>'
+    ) % dict(sans=SANS, serif=SERIF, red=RED, navy=NAVY, grey=GREY, a=e(assets), brand=e(brand), when=when,
+             cards=cards, site=site, host=site.replace("https://", ""))
 
 
 def send_digest(user, password, bcc, subject, body, server="smtp.gmail.com", port=465, html=None):

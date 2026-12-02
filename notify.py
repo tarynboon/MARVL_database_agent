@@ -39,7 +39,7 @@ def link_url(u):
 
 def build_message(entries, sheet_url=""):
     n = len(entries)
-    lines = ["%d new laparoscopic dataset candidate%s to review:" % (n, "" if n == 1 else "s")]
+    lines = ["%d new surgical dataset candidate%s to review:" % (n, "" if n == 1 else "s")]
     for e in entries[:MAX_LISTED]:
         label = esc(e["name"])
         name = "<%s|%s>" % (link_url(e["url"]), label) if e.get("url") else "*%s*" % label
