@@ -2,13 +2,15 @@ name: Weekly dataset search
 
 # Two scheduled times (UTC):
 #   Sunday  21:05 -> search arXiv + Zenodo, screen with Gemini, add rows to the Sheet
-#   Monday  21:05 -> email the reviewers, Slack, build the newsletter from rows marked X
+#   Monday  21:05 -> email the reviewers, Slack, send a newsletter PREVIEW to the approver (rows marked X)
+#   Every other day 21:05 -> if the approver typed APPROVED on the Sheet's "Approval" tab, send it to the list
 # 21:05 UTC is 1:05pm Pacific winter time (PST). From March to November use 20:05 ("5 20 * * 0" and "5 20 * * 1").
 # "Run workflow" (manual) does everything in one go, handy for a demo.
 on:
   schedule:
     - cron: "5 21 * * 0"
     - cron: "5 21 * * 1"
+    - cron: "5 21 * * 2-6"
   workflow_dispatch: {}
 
 permissions:
@@ -26,6 +28,11 @@ jobs:
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       EMAIL_TO: ${{ secrets.EMAIL_TO }}
       LIST_TO: ${{ secrets.LIST_TO }}
+      APPROVER_EMAIL: ${{ secrets.APPROVER_EMAIL }}
+      APPROVE_URL: ${{ secrets.APPROVE_URL }}
+      UNSUBSCRIBE_URL: ${{ secrets.UNSUBSCRIBE_URL }}
+      SIGNUPS_SHEET_ID: ${{ secrets.SIGNUPS_SHEET_ID }}
+      UNSUBSCRIBE_SHEET_ID: ${{ secrets.UNSUBSCRIBE_SHEET_ID }}
       # true on Sundays and on manual runs
       DO_SEARCH: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '5 21 * * 0' }}
       # true on Mondays and on manual runs
@@ -58,13 +65,22 @@ jobs:
         if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' && env.EMAIL_TO != '' }}
         run: python email_notify.py
 
-      - name: Build the newsletter issue from rows marked X
+      - name: Email a newsletter preview to the approver
         if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' }}
         env:
           SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: |
           echo "$SA_JSON" > sa.json
           GOOGLE_SERVICE_ACCOUNT_FILE=sa.json python publish_digest.py
+          rm sa.json
+
+      - name: Send the newsletter if it was approved
+        if: ${{ env.SMTP_PASS != '' }}
+        env:
+          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          echo "$SA_JSON" > sa.json
+          GOOGLE_SERVICE_ACCOUNT_FILE=sa.json python publish_digest.py --send
           rm sa.json
 
       - name: Keep the newsletter HTML
