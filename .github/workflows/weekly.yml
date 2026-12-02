@@ -2,7 +2,7 @@ name: Weekly dataset search
 
 on:
   schedule:
-    - cron: "5 20 * * 1"   # Mondays 20:05 UTC = 1:05pm Pacific daylight time (12:05pm Nov-Mar; use "5 21 * * 1" for 1:05pm in winter)
+    - cron: "5 21 * * 1"   # Mondays 21:05 UTC = 1:05pm Pacific winter time (PST); use "5 20 * * 1" from March to November
   workflow_dispatch: {}      # lets you press "Run workflow" for a live demo
 
 permissions:
