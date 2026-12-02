@@ -4,6 +4,7 @@ name: Weekly dataset search
 #   Sunday  21:05 -> search arXiv + Zenodo, screen with Gemini, add rows to the Sheet
 #   Monday  21:05 -> email the reviewers, Slack, send a newsletter PREVIEW to the approver (rows marked X)
 #   Every other day 21:05 -> if the approver typed APPROVED on the Sheet's "Approval" tab, send it to the list
+# The send step runs BEFORE the preview step, so an approved issue goes out before a new preview resets the Approval tab.
 # 21:05 UTC is 1:05pm Pacific winter time (PST). From March to November use 20:05 ("5 20 * * 0" and "5 20 * * 1").
 # "Run workflow" (manual) does everything in one go, handy for a demo.
 on:
@@ -65,15 +66,6 @@ jobs:
         if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' && env.EMAIL_TO != '' }}
         run: python email_notify.py
 
-      - name: Email a newsletter preview to the approver
-        if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' }}
-        env:
-          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: |
-          echo "$SA_JSON" > sa.json
-          GOOGLE_SERVICE_ACCOUNT_FILE=sa.json python publish_digest.py
-          rm sa.json
-
       - name: Send the newsletter if it was approved
         if: ${{ env.SMTP_PASS != '' }}
         env:
@@ -81,6 +73,15 @@ jobs:
         run: |
           echo "$SA_JSON" > sa.json
           GOOGLE_SERVICE_ACCOUNT_FILE=sa.json python publish_digest.py --send
+          rm sa.json
+
+      - name: Email a newsletter preview to the approver
+        if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' }}
+        env:
+          SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          echo "$SA_JSON" > sa.json
+          GOOGLE_SERVICE_ACCOUNT_FILE=sa.json python publish_digest.py
           rm sa.json
 
       - name: Keep the newsletter HTML
