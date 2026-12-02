@@ -1,9 +1,15 @@
 name: Weekly dataset search
 
+# Two scheduled times (UTC):
+#   Sunday  21:05 -> search arXiv + Zenodo, screen with Gemini, add rows to the Sheet
+#   Monday  21:05 -> email the reviewers, Slack, build the newsletter from rows marked X
+# 21:05 UTC is 1:05pm Pacific winter time (PST). From March to November use 20:05 ("5 20 * * 0" and "5 20 * * 1").
+# "Run workflow" (manual) does everything in one go, handy for a demo.
 on:
   schedule:
-    - cron: "5 21 * * 1"   # Mondays 21:05 UTC = 1:05pm Pacific winter time (PST); use "5 20 * * 1" from March to November
-  workflow_dispatch: {}      # lets you press "Run workflow" for a live demo
+    - cron: "5 21 * * 0"
+    - cron: "5 21 * * 1"
+  workflow_dispatch: {}
 
 permissions:
   contents: write            # so the run can save seen.json / candidates.json back
@@ -20,6 +26,10 @@ jobs:
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       EMAIL_TO: ${{ secrets.EMAIL_TO }}
       LIST_TO: ${{ secrets.LIST_TO }}
+      # true on Sundays and on manual runs
+      DO_SEARCH: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '5 21 * * 0' }}
+      # true on Mondays and on manual runs
+      DO_SEND: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '5 21 * * 1' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,9 +38,11 @@ jobs:
       - run: pip install gspread
 
       - name: Search arXiv + Zenodo and screen with Gemini
+        if: ${{ env.DO_SEARCH == 'true' }}
         run: python updater.py --llm gemini --days 14
 
       - name: Add new rows to the Google Sheet
+        if: ${{ env.DO_SEARCH == 'true' }}
         env:
           SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -39,15 +51,15 @@ jobs:
           rm sa.json
 
       - name: Message Alan on Slack
-        if: ${{ env.SLACK_WEBHOOK_URL != '' }}
+        if: ${{ env.DO_SEND == 'true' && env.SLACK_WEBHOOK_URL != '' }}
         run: python notify.py
 
       - name: Email the new candidates
-        if: ${{ env.SMTP_PASS != '' && env.EMAIL_TO != '' }}
+        if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' && env.EMAIL_TO != '' }}
         run: python email_notify.py
 
       - name: Build the newsletter issue from rows marked X
-        if: ${{ env.SMTP_PASS != '' }}
+        if: ${{ env.DO_SEND == 'true' && env.SMTP_PASS != '' }}
         env:
           SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: |
