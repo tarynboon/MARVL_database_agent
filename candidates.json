@@ -110,5 +110,77 @@
     "found": "2026-12-02",
     "synced": true,
     "emailed": true
+  },
+  {
+    "name": "SURGENT",
+    "url": "http://arxiv.org/abs/2612.06609v1",
+    "category": "Ophthalmic Surgery",
+    "specialty": "Ophthalmic",
+    "access": "unconfirmed",
+    "bullets": [
+      "Contains 1,905 tasks probing situation awareness, surgical technique, intraoperative events, and temporal reasoning based on cataract surgery.",
+      "Includes 9,198 clinician-verified, executable steps over 20 diverse tools for temporal search, perception, spatial localization, measurement, and knowledge retrieval.",
+      "Designed as a benchmark for tool-using agents on surgical video, developed with surgeons."
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.06609v1",
+    "source_date": "2026-12-03",
+    "found": "2026-12-07",
+    "synced": true
+  },
+  {
+    "name": "TraceScope",
+    "url": "http://arxiv.org/abs/2612.05242v1",
+    "category": "Endoscopy and Endoscopic Surgery",
+    "specialty": "Endoscopic",
+    "access": "unconfirmed",
+    "bullets": [
+      "Contains 9,106 task-specific items from 4,893 examinations and 70,386 item-frame references for upper-GI endoscopy.",
+      "Organizes six task families including site recognition, abnormal findings, finding attributes, report generation, diagnostic impression, and guideline reasoning.",
+      "Aligns clinical tasks with their evidence requirements through report-grounded multimodal benchmarking."
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.05242v1",
+    "source_date": "2026-12-03",
+    "found": "2026-12-07",
+    "synced": true
+  },
+  {
+    "name": "SurgControl-Bench",
+    "url": "http://arxiv.org/abs/2611.37029v1",
+    "category": "Abdominal and Other Procedures",
+    "specialty": "Other or unclear",
+    "access": "unconfirmed",
+    "bullets": [
+      "Jointly evaluates responsiveness to trajectory inputs, image-space geometric consistency, and instrument appearance consistency",
+      "Used to characterize effects and trade-offs of search, verification, refinement, and feedback across four frozen generator families",
+      "Evaluates independent TAPIR evaluation and DINOv2 measurements on a shared evaluation set"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2611.37029v1",
+    "source_date": "2026-11-27",
+    "found": "2026-12-07",
+    "synced": true
+  },
+  {
+    "name": "TACTUS",
+    "url": "http://arxiv.org/abs/2611.31956v1",
+    "category": "Abdominal and Other Procedures",
+    "specialty": "Other or unclear",
+    "access": "unconfirmed",
+    "bullets": [
+      "Contains 141 re-annotated videos from five public sources, producing 22,995 action clips spanning 2.9 million frames.",
+      "Comprises 15,668 Gold clips with human spatial prompts and 7,327 Silver clips with model-generated spatial prompts.",
+      "Establishes a unified annotation framework specifying tool and action identities, nested action windows, instrument trajectories, and tissue-region tracks."
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2611.31956v1",
+    "source_date": "2026-11-24",
+    "found": "2026-12-07",
+    "synced": true
   }
 ]
