@@ -127,7 +127,8 @@
     "source_id": "arxiv:2612.06609v1",
     "source_date": "2026-12-03",
     "found": "2026-12-07",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "TraceScope",
@@ -145,7 +146,8 @@
     "source_id": "arxiv:2612.05242v1",
     "source_date": "2026-12-03",
     "found": "2026-12-07",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "SurgControl-Bench",
@@ -163,7 +165,8 @@
     "source_id": "arxiv:2611.37029v1",
     "source_date": "2026-11-27",
     "found": "2026-12-07",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "TACTUS",
@@ -181,6 +184,7 @@
     "source_id": "arxiv:2611.31956v1",
     "source_date": "2026-11-24",
     "found": "2026-12-07",
-    "synced": true
+    "synced": true,
+    "emailed": true
   }
 ]
