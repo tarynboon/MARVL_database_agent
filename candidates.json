@@ -186,5 +186,59 @@
     "found": "2026-12-07",
     "synced": true,
     "emailed": true
+  },
+  {
+    "name": "SurgSeg-14K",
+    "url": "http://arxiv.org/abs/2612.09724v1",
+    "category": "Abdominal and Other Procedures",
+    "specialty": "Other or unclear",
+    "access": "unconfirmed",
+    "bullets": [
+      "Contains over 14K image-mask pairs across seven surgical scenarios and 30 fine-grained categories",
+      "Links implicit clinical queries to binary masks, spatial annotations, and reasoning trajectories",
+      "Focuses on surgical reasoning segmentation where targets are specified by functional role, spatial relation, or anatomical interaction"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.09724v1",
+    "source_date": "2026-12-06",
+    "found": "2026-12-14",
+    "synced": true
+  },
+  {
+    "name": "Archived ex vivo porcine colon puncture force waveforms and reproducible secondary analysis of descriptor-dependent rank reversals",
+    "url": "https://zenodo.org/records/25004094",
+    "category": "Abdominal and Other Procedures",
+    "specialty": "Laparoscopic",
+    "access": "direct",
+    "bullets": [
+      "Contains 162 archived ex vivo porcine colon force-time recordings acquired under nine nominal laparoscopic forceps-shaft inclinations and three carriage speeds.",
+      "Includes supplementary materials with original force-time recordings, executable Python analysis scripts, derived datasets, historical wall-thickness measurements, and static force-indication checks.",
+      "Quantifies descriptor-dependent rank reversals, evaluation-window dependence, numerical-margin sensitivity, and absolute rank displacement."
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:25004094",
+    "source_date": "2026-12-09",
+    "found": "2026-12-14",
+    "synced": true
+  },
+  {
+    "name": "Individualised versus fixed positive end-expiratory pressure in laparoscopic bariatric surgery: a systematic review, meta-analysis and trial sequential analysis dataset",
+    "url": "https://zenodo.org/records/24945499",
+    "category": "Bariatric Surgery",
+    "specialty": "Laparoscopic",
+    "access": "direct",
+    "bullets": [
+      "Contains data extracted from 12 randomised controlled trials comparing individualised versus fixed positive end-expiratory pressure in laparoscopic bariatric surgery",
+      "Includes respiratory mechanics, oxygenation data, postoperative pulmonary complications (PPCs), and secondary outcomes",
+      "Provides Python and R analysis scripts, a conversion log for data transformations, and outcome-level risk-of-bias judgements"
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:24945499",
+    "source_date": "2026-12-07",
+    "found": "2026-12-14",
+    "synced": true
   }
 ]
