@@ -203,7 +203,8 @@
     "source_id": "arxiv:2612.09724v1",
     "source_date": "2026-12-06",
     "found": "2026-12-14",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "Archived ex vivo porcine colon puncture force waveforms and reproducible secondary analysis of descriptor-dependent rank reversals",
@@ -221,7 +222,8 @@
     "source_id": "zenodo:25004094",
     "source_date": "2026-12-09",
     "found": "2026-12-14",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "Individualised versus fixed positive end-expiratory pressure in laparoscopic bariatric surgery: a systematic review, meta-analysis and trial sequential analysis dataset",
@@ -239,6 +241,7 @@
     "source_id": "zenodo:24945499",
     "source_date": "2026-12-07",
     "found": "2026-12-14",
-    "synced": true
+    "synced": true,
+    "emailed": true
   }
 ]
