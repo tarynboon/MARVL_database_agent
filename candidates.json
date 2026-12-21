@@ -243,5 +243,60 @@
     "found": "2026-12-14",
     "synced": true,
     "emailed": true
+  },
+  {
+    "name": "GalarPack",
+    "url": "http://arxiv.org/abs/2612.21658v1",
+    "category": "Endoscopy and Endoscopic Surgery",
+    "specialty": "Endoscopic",
+    "access": "unconfirmed",
+    "bullets": [
+      "Reduces the Galar public full-examination video capsule endoscopy dataset storage footprint to 91.13 GB",
+      "Accelerates data access by 1.83-3.26x through an efficient storage format",
+      "Supports anomaly recognition and anatomical section classification tasks with dense pathological annotations"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.21658v1",
+    "source_date": "2026-12-14",
+    "found": "2026-12-21",
+    "synced": true
+  },
+  {
+    "name": "SSGraph-Scenes",
+    "url": "http://arxiv.org/abs/2612.20754v2",
+    "category": "Cholecystectomy",
+    "specialty": "Laparoscopic",
+    "access": "unconfirmed",
+    "bullets": [
+      "Laparoscopic cholecystectomy image-graph dataset",
+      "Curated for graph generation in surgical understanding",
+      "Accompanied by SSGraph-Bench, a multitask visual question-answering benchmark"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.20754v2",
+    "source_date": "2026-12-13",
+    "found": "2026-12-21",
+    "synced": true
+  },
+  {
+    "name": "A Knee CT Imaging Dataset with Manual Bone Segmentations and Three-Dimensional Reconstructions",
+    "url": "https://zenodo.org/records/25245227",
+    "category": "Orthopedic and Arthroscopy",
+    "specialty": "Arthroscopic and orthopedic",
+    "access": "direct",
+    "bullets": [
+      "Comprises 112 computed tomography (CT) series of the knee region from 57 patients",
+      "Provides paired CT images, manually refined bone segmentation masks, and corresponding 3D surface reconstructions of the femur, tibia, fibula, and patella",
+      "Includes de-identified DICOM images, NRRD volumes, .seg.nrrd segmentation files, .mrml 3D Slicer scenes, and STL surface meshes",
+      "Supports automated medical image segmentation, 3D reconstruction, morphometric analysis, statistical shape modeling, and computer-assisted orthopedic surgical planning"
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:25245227",
+    "source_date": "2026-12-20",
+    "found": "2026-12-21",
+    "synced": true
   }
 ]
