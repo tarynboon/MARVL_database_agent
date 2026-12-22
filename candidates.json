@@ -260,7 +260,8 @@
     "source_id": "arxiv:2612.21658v1",
     "source_date": "2026-12-14",
     "found": "2026-12-21",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "SSGraph-Scenes",
@@ -278,7 +279,8 @@
     "source_id": "arxiv:2612.20754v2",
     "source_date": "2026-12-13",
     "found": "2026-12-21",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "A Knee CT Imaging Dataset with Manual Bone Segmentations and Three-Dimensional Reconstructions",
@@ -297,6 +299,7 @@
     "source_id": "zenodo:25245227",
     "source_date": "2026-12-20",
     "found": "2026-12-21",
-    "synced": true
+    "synced": true,
+    "emailed": true
   }
 ]
