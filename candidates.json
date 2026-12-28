@@ -301,5 +301,96 @@
     "found": "2026-12-21",
     "synced": true,
     "emailed": true
+  },
+  {
+    "name": "ESD-CONTACT",
+    "url": "http://arxiv.org/abs/2612.37408v1",
+    "category": "Endoscopy and Endoscopic Surgery",
+    "specialty": "Endoscopic",
+    "access": "unconfirmed",
+    "bullets": [
+      "Multimodal dataset of ex-vivo endoscopic submucosal dissection (ESD)",
+      "Features synchronized endoscopic and side views with verified contact and hover labels",
+      "Includes resistance recordings for a subset of clips",
+      "Evaluates contact discrimination from geometry reconstructed using monocular RGB"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.37408v1",
+    "source_date": "2026-12-22",
+    "found": "2026-12-28",
+    "synced": true
+  },
+  {
+    "name": "JHU-Rhexis-VideoQA",
+    "url": "http://arxiv.org/abs/2612.32050v1",
+    "category": "Ophthalmic Surgery",
+    "specialty": "Ophthalmic",
+    "access": "unconfirmed",
+    "bullets": [
+      "Comprises 799 video-question pairs built on deidentified cataract surgery videos from the Cataract-1K dataset",
+      "Features questions authored by expert cataract surgeons spanning six cognitive levels of a novel PRISM taxonomy",
+      "Includes TRUE/FALSE answer labels obtained through tiered physician annotation with ophthalmologist adjudication"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.32050v1",
+    "source_date": "2026-12-19",
+    "found": "2026-12-28",
+    "synced": true
+  },
+  {
+    "name": "CT-RATE-based benchmark",
+    "url": "http://arxiv.org/abs/2612.32312v1",
+    "category": "Cardiac and Thoracic",
+    "specialty": "Other or unclear",
+    "access": "unconfirmed",
+    "bullets": [
+      "New benchmark based on CT-RATE for evaluating lung nodule localisation in free-text reports",
+      "Features a comprehensive set of localisation metrics for lobe and segment localisations",
+      "Aims to improve accuracy and detailed localisation in radiology reports for surgical planning, follow-up, and biopsy"
+    ],
+    "status": "pending_review",
+    "source": "arxiv",
+    "source_id": "arxiv:2612.32312v1",
+    "source_date": "2026-12-14",
+    "found": "2026-12-28",
+    "synced": true
+  },
+  {
+    "name": "Regional analgesia after laparoscopic cholecystectomy systematic review and Bayesian network meta-analysis archive",
+    "url": "https://zenodo.org/records/25627944",
+    "category": "Cholecystectomy",
+    "specialty": "Laparoscopic",
+    "access": "direct",
+    "bullets": [
+      "Includes aggregate trial data, search/selection records, and statistical code for 113 studies",
+      "Focuses on regional analgesic techniques for adults undergoing elective laparoscopic cholecystectomy",
+      "Contains risk-of-bias assessments, confidence ratings, model diagnostics, and estimates"
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:25627944",
+    "source_date": "2026-12-25",
+    "found": "2026-12-28",
+    "synced": true
+  },
+  {
+    "name": "Ganka sh\u016by\u014d \u2014 A Japanese Compendium of Ophthalmology, Manuscript Copy of 1864",
+    "url": "https://zenodo.org/records/25685321",
+    "category": "Ophthalmic Surgery",
+    "specialty": "Ophthalmic",
+    "access": "direct",
+    "bullets": [
+      "Comprises 34 frames of an Edo-period Japanese compendium of ophthalmology with all frames linking to original images.",
+      "Includes formats such as column and reading editions in TXT, JSON, TSV, TEI XML, and PDF.",
+      "Features two independent AI readings checked against images with a decision log and marked doubtful readings."
+    ],
+    "status": "pending_review",
+    "source": "zenodo",
+    "source_id": "zenodo:25685321",
+    "source_date": "2026-12-27",
+    "found": "2026-12-28",
+    "synced": true
   }
 ]
