@@ -319,7 +319,8 @@
     "source_id": "arxiv:2612.37408v1",
     "source_date": "2026-12-22",
     "found": "2026-12-28",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "JHU-Rhexis-VideoQA",
@@ -337,7 +338,8 @@
     "source_id": "arxiv:2612.32050v1",
     "source_date": "2026-12-19",
     "found": "2026-12-28",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "CT-RATE-based benchmark",
@@ -355,7 +357,8 @@
     "source_id": "arxiv:2612.32312v1",
     "source_date": "2026-12-14",
     "found": "2026-12-28",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "Regional analgesia after laparoscopic cholecystectomy systematic review and Bayesian network meta-analysis archive",
@@ -373,7 +376,8 @@
     "source_id": "zenodo:25627944",
     "source_date": "2026-12-25",
     "found": "2026-12-28",
-    "synced": true
+    "synced": true,
+    "emailed": true
   },
   {
     "name": "Ganka sh\u016by\u014d \u2014 A Japanese Compendium of Ophthalmology, Manuscript Copy of 1864",
@@ -391,6 +395,7 @@
     "source_id": "zenodo:25685321",
     "source_date": "2026-12-27",
     "found": "2026-12-28",
-    "synced": true
+    "synced": true,
+    "emailed": true
   }
 ]
